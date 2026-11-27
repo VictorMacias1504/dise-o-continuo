@@ -1,0 +1,16 @@
+# Roadmap
+- [x] Rediseñar sección Servicios (una tarjeta por pantalla) en la vista previa
+- [x] Entregar archivo HTML/CSS/JS de la sección para la página del usuario
+- [x] Rediseñar sección Contacto (formulario, tarjetas, mapa) + paquete HTML/CSS/JS
+- [x] Quitar Contacto; 7 servicios con pestañas de 3 en 3 en bucle
+- [x] Entregar paquete v3 (7 servicios en bucle) para guardar
+- [x] Sección Libros: 3 filas en carrusel (1 y 3 a la izquierda, 2 a la derecha), 10 libros con enlace
+- [x] Distintivo del logo en fila 2; filas sin libros repetidos, arrastre y pausa
+- [x] Franja de Servicios: fondo oscuro carbón con brillo dorado (preview + paquete v4)
+- [x] Libros: dejar dos filas, quitar el logo y usar fondo completamente blanco
+- [x] Libros: alinear dos marcos rojos al encabezado y contener el degradado dentro de ellos
+- [x] Libros: preparar dos destacados estrella y entregar paquete independiente
+- [ ] Completar portadas y enlaces de los libros estrella (bloqueado: el usuario enviará los dos enlaces)
+- [x] Libros: quitar el borde rojo de las dos filas del carrusel (preview + paquete v2)
+- [x] Sección Revistas: carrusel de una revista por pantalla, fondo blanco con degradado
+- [ ] Enlaces de cada revista (bloqueado: el usuario los enviará)
