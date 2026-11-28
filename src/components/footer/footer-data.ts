@@ -9,7 +9,7 @@ export const footerData = {
   phoneHref: contactData.phoneHref,
   email: contactData.email,
   instagram: "https://www.instagram.com/educosta_unicostacol/",
-  linkedin: null as string | null,
+  linkedin: "https://www.linkedin.com/company/editorialeducosta/posts/",
   mapUrl: "https://www.google.com/maps?q=Universidad+de+la+Costa+Barranquilla&output=embed",
   copyright: "© Educosta – Editorial Universitaria de la Costa. Todos los derechos reservados.",
 };
