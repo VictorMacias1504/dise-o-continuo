@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Incorporar Sobre Nosotros del archivo: diseño, imágenes, recuerdos y navegación en la misma pestaña
+- [ ] Confirmar WhatsApp oficial de Sobre Nosotros (bloqueado: el archivo contiene un número de ejemplo)
 - [x] Rediseñar sección Servicios (una tarjeta por pantalla) en la vista previa
 - [x] Entregar archivo HTML/CSS/JS de la sección para la página del usuario
 - [x] Rediseñar sección Contacto (formulario, tarjetas, mapa) + paquete HTML/CSS/JS

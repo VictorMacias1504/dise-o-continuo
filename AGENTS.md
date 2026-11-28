@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Imported About content stays in its own route with scoped styles and separate content data; shared navigation uses TanStack links so returning to home sections works from either page.
 - Page sections live in `src/components/<section>/` with their content in a separate `*-data.ts` file, so copy can change without touching layout.
 - The Services carousel autoplay advances from the gold progress bar's `animationend`, so pausing the animation (hover/focus/hidden tab) pauses autoplay with no separate timer.
 - The news carousel uses Embla with one-card scroll snaps and separate three-card group indicators; this preserves seamless looping and touch navigation across screen sizes.

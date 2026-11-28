@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type AnchorHTMLAttributes } from "react";
+import { Link, useLocation } from "@tanstack/react-router";
 
 import { cn } from "@/lib/utils";
 import { navbarData, navigationItems } from "./navbar-data";
@@ -6,7 +7,18 @@ import { navbarData, navigationItems } from "./navbar-data";
 const sectionIds = ["servicios", "libros", "revistas", "noticias", "contacto", "footer"];
 const exploreSections = new Set(["libros", "revistas", "noticias"]);
 
+type NavigationLinkProps = Pick<
+  AnchorHTMLAttributes<HTMLAnchorElement>,
+  "children" | "className" | "aria-label" | "aria-current" | "aria-haspopup" | "aria-expanded" | "aria-controls" | "onClick" | "onKeyDown"
+> & { href: string };
+
+function NavigationLink({ href, ...props }: NavigationLinkProps) {
+  if (href === "/sobre-nosotros") return <Link to="/sobre-nosotros" {...props} />;
+  return <Link to="/" hash={href?.startsWith("#") ? href.slice(1) : "inicio"} {...props} />;
+}
+
 export function Navbar() {
+  const pathname = useLocation({ select: (location) => location.pathname });
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("inicio");
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -20,6 +32,10 @@ export function Navbar() {
   useEffect(() => {
     const update = () => {
       setScrolled(window.scrollY > 12);
+      if (pathname === "/sobre-nosotros") {
+        setActiveSection("sobre-nosotros");
+        return;
+      }
       if (window.scrollY <= 80) {
         setActiveSection("inicio");
         return;
@@ -41,7 +57,7 @@ export function Navbar() {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -94,9 +110,12 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
-  useEffect(() => () => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (closeTimer.current) clearTimeout(closeTimer.current);
+    },
+    [],
+  );
 
   const closeMenus = (href?: string) => {
     setMenuOpen(false);
@@ -121,7 +140,7 @@ export function Navbar() {
     <div className={cn("edu-navbar", scrolled && "edu-navbar--scrolled")}>
       <header ref={headerRef} className="edu-nav-shell">
         <nav className="edu-nav" aria-label="Navegación principal">
-          <a
+          <NavigationLink
             className="edu-nav__logo-link"
             href="#inicio"
             aria-label="Educosta — ir al inicio"
@@ -136,7 +155,7 @@ export function Navbar() {
                 WebkitMaskImage: `url(${navbarData.logo})`,
               }}
             />
-          </a>
+          </NavigationLink>
 
           <ul className="edu-nav__list" role="list">
             {navigationItems.map((item) => {
@@ -160,7 +179,7 @@ export function Navbar() {
                     }
                   }}
                 >
-                  <a
+                  <NavigationLink
                     href={item.href}
                     className="edu-nav__link"
                     aria-current={isActive ? "location" : undefined}
@@ -177,19 +196,21 @@ export function Navbar() {
                   >
                     {item.label}
                     {item.children && <span className="edu-nav__chevron" aria-hidden="true" />}
-                    {item.id !== "contacto" && <span className="edu-nav__flourish" aria-hidden="true" />}
-                  </a>
+                    {item.id !== "contacto" && (
+                      <span className="edu-nav__flourish" aria-hidden="true" />
+                    )}
+                  </NavigationLink>
                   {item.children && (
                     <ul id={`${item.id}-submenu`} className="edu-nav__dropdown" role="list">
                       {item.children.map((child) => (
                         <li key={child.href}>
-                          <a
+                          <NavigationLink
                             href={child.href}
                             className="edu-nav__dropdown-link"
                             onClick={() => closeMenus(child.href)}
                           >
                             {child.label}
-                          </a>
+                          </NavigationLink>
                         </li>
                       ))}
                     </ul>
@@ -211,14 +232,50 @@ export function Navbar() {
               if (!menuOpen) setOpenDropdown(null);
             }}
           >
-            <svg className="edu-books" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
-              <rect className="edu-books__book edu-books__book--1 text-edu-red" x="6" y="5" width="20" height="6" rx="1.5" fill="currentColor" />
-              <rect className="edu-books__book edu-books__book--2 text-edu-gold" x="4" y="13" width="24" height="6" rx="1.5" fill="currentColor" />
-              <rect className="edu-books__book edu-books__book--3 text-edu-dark" x="7" y="21" width="19" height="6" rx="1.5" fill="currentColor" />
+            <svg
+              className="edu-books"
+              viewBox="0 0 32 32"
+              width="34"
+              height="34"
+              aria-hidden="true"
+            >
+              <rect
+                className="edu-books__book edu-books__book--1 text-edu-red"
+                x="6"
+                y="5"
+                width="20"
+                height="6"
+                rx="1.5"
+                fill="currentColor"
+              />
+              <rect
+                className="edu-books__book edu-books__book--2 text-edu-gold"
+                x="4"
+                y="13"
+                width="24"
+                height="6"
+                rx="1.5"
+                fill="currentColor"
+              />
+              <rect
+                className="edu-books__book edu-books__book--3 text-edu-dark"
+                x="7"
+                y="21"
+                width="19"
+                height="6"
+                rx="1.5"
+                fill="currentColor"
+              />
               <g className="edu-books__open text-edu-red" fill="currentColor">
                 <path d="M16 9 C13 7, 9 7, 4 8.5 V24 C9 22.5, 13 22.5, 16 25 Z" />
                 <path d="M16 9 C19 7, 23 7, 28 8.5 V24 C23 22.5, 19 22.5, 16 25 Z" />
-                <path className="text-edu-gold" d="M16 9 V25" stroke="currentColor" strokeWidth="1.5" fill="none" />
+                <path
+                  className="text-edu-gold"
+                  d="M16 9 V25"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  fill="none"
+                />
               </g>
             </svg>
           </button>
@@ -236,11 +293,18 @@ export function Navbar() {
               {navigationItems.map((item) => {
                 const isOpen = openMobileItem === item.id;
                 return (
-                  <li key={item.id} className={cn(item.children && "edu-nav__item--accordion", isOpen && "is-open")}>
+                  <li
+                    key={item.id}
+                    className={cn(item.children && "edu-nav__item--accordion", isOpen && "is-open")}
+                  >
                     <div className="edu-nav__row">
-                      <a href={item.href} className="edu-nav__link" onClick={() => closeMenus(item.href)}>
+                      <NavigationLink
+                        href={item.href}
+                        className="edu-nav__link"
+                        onClick={() => closeMenus(item.href)}
+                      >
                         {item.label}
-                      </a>
+                      </NavigationLink>
                       {item.children && (
                         <button
                           type="button"
@@ -259,9 +323,13 @@ export function Navbar() {
                         <ul className="edu-nav__sublist" role="list">
                           {item.children.map((child) => (
                             <li key={child.href}>
-                              <a href={child.href} className="edu-nav__sublink" onClick={() => closeMenus(child.href)}>
+                              <NavigationLink
+                                href={child.href}
+                                className="edu-nav__sublink"
+                                onClick={() => closeMenus(child.href)}
+                              >
                                 {child.label}
-                              </a>
+                              </NavigationLink>
                             </li>
                           ))}
                         </ul>

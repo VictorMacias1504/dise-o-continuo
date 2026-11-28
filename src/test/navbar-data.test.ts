@@ -4,6 +4,9 @@ import { navigationItems } from "@/components/navbar/navbar-data";
 import { serviceIndexFromHash } from "@/components/servicios/services-data";
 
 describe("Navbar destinations", () => {
+  it("opens Sobre Nosotros as a page instead of the footer", () => {
+    expect(navigationItems.find((item) => item.id === "sobre-nosotros")?.href).toBe("/sobre-nosotros");
+  });
   it("connects Contáctanos to the existing contact section", () => {
     expect(navigationItems.find((item) => item.id === "contacto")?.href).toBe("#contacto");
   });

@@ -29,7 +29,7 @@ export const navigationItems: NavigationItem[] = [
       { label: "Noticias y publicaciones", href: "#noticias" },
     ],
   },
-  { id: "footer", label: "Sobre nosotros", href: "#footer" },
+  { id: "sobre-nosotros", label: "Sobre nosotros", href: "/sobre-nosotros" },
   { id: "contacto", label: "Contáctanos", href: "#contacto" },
 ];
 
