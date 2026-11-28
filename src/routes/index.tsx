@@ -4,20 +4,21 @@ import { JournalsSection } from "@/components/revistas/JournalsSection";
 import { BooksSection } from "@/components/libros/BooksSection";
 import { SectionDivider } from "@/components/shared/SectionDivider";
 import { ServicesSection } from "@/components/servicios/ServicesSection";
+import { NewsSection } from "@/components/noticias/NewsSection";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Servicios, libros y revistas | EDUCOSTA" },
+      { title: "Servicios, publicaciones y noticias | EDUCOSTA" },
       {
         name: "description",
         content:
-          "Gestión de revistas científicas, publicación y edición de contenidos, y asesoría en métricas científicas con EDUCOSTA.",
+           "Servicios editoriales, libros, revistas científicas y noticias de investigación de EDUCOSTA, Editorial Universitaria de la Costa.",
       },
-      { property: "og:title", content: "Servicios, libros y revistas | EDUCOSTA" },
+      { property: "og:title", content: "Servicios, publicaciones y noticias | EDUCOSTA" },
       {
         property: "og:description",
-        content: "Servicios editoriales que impulsan tu investigación: revistas, publicaciones y métricas científicas.",
+        content: "Explora los servicios editoriales, libros, revistas y noticias de investigación de EDUCOSTA.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -34,6 +35,8 @@ function Index() {
       <BooksSection />
       <SectionDivider />
       <JournalsSection />
+      <SectionDivider />
+      <NewsSection />
     </main>
   );
 }

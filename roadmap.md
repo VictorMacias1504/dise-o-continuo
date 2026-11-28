@@ -14,3 +14,6 @@
 - [x] Libros: quitar el borde rojo de las dos filas del carrusel (preview + paquete v2)
 - [x] Sección Revistas: carrusel de una revista por pantalla, fondo blanco con degradado
 - [ ] Enlaces de cada revista (bloqueado: el usuario los enviará)
+- [x] Noticias y publicaciones: sección compacta, separador dorado y carrusel circular de nueve tarjetas
+- [x] Noticias: incorporar la publicación compartida de Instagram
+- [ ] Noticias: completar otras ocho tarjetas (bloqueado: textos, imágenes y enlaces del usuario)
