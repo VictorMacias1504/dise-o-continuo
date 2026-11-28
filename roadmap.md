@@ -22,3 +22,5 @@
 - [x] Contáctanos: correo educosta@cuc.edu.co, sin mapa y fondo rojo con colores legibles
 - [x] Footer: importar diseño con logo más grande, sin horarios, Instagram y mapa
 - [x] Footer: enlazar LinkedIn al perfil compartido de Editorial Educosta
+- [x] Nav-bar: importar diseño, conectar secciones y adaptar menú móvil
+- [ ] Destino de Autores en Explorar (bloqueado: el usuario decidirá mientras no exista esa sección)

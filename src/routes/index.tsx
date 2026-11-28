@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { Navbar } from "@/components/navbar/Navbar";
 import { JournalsSection } from "@/components/revistas/JournalsSection";
 import { BooksSection } from "@/components/libros/BooksSection";
 import { SectionDivider } from "@/components/shared/SectionDivider";
@@ -32,7 +33,8 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-    <main className="min-h-screen bg-background">
+    <Navbar />
+    <main id="inicio" className="min-h-screen bg-background">
       <ServicesSection />
       <SectionDivider />
       <BooksSection />

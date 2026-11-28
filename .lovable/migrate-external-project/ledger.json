@@ -1,6 +1,8 @@
 {
-  "scope": "Contact section and subsequently requested footer from Nueva_carpeta archives; navigation and nested archive excluded",
+  "scope": "Contact section, footer and navigation bar from Nueva_carpeta archives; nested archive excluded",
   "capabilities": [
+    { "capability": "Navigation layout and responsive behavior", "source": "nav-bar.html, nav-bar.css, nav-bar-animations.css and nav-bar.js", "outcome": "Fixed navigation with red logo, brand tokens, desktop dropdowns, mobile accordion, Escape handling and section links; desktop, current viewport and mobile verified without overflow or page errors", "status": "verified", "next_action": "None" },
+    { "capability": "Autores destination", "source": "Original Explorar submenu; no Autores section exists", "outcome": "Autores hidden provisionally while other destinations connect to existing sections", "status": "pending", "next_action": "User chooses whether to keep it hidden, disabled or linked to the book catalogue" },
     { "capability": "Footer layout, logo and map", "source": "footer.html, footer.css and logo_educosta_4.png", "outcome": "Footer imported with enlarged logo and no hours; map, logo and mobile layout verified", "status": "verified", "next_action": "None" },
     { "capability": "Footer social links", "source": "User request", "outcome": "Instagram opens supplied profile, verified; LinkedIn displayed disabled pending destination; other networks removed", "status": "pending", "next_action": "User supplies LinkedIn profile URL" },
     { "capability": "Contact content and layout", "source": "contact-us.html and contact-us.css", "outcome": "Inline section with existing gold divider; checked desktop and mobile without overflow", "status": "verified", "next_action": "None" },

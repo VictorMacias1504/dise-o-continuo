@@ -3,7 +3,7 @@ import { ArrowRight, Check, ChevronLeft, ChevronRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { services } from "./services-data";
+import { serviceIndexFromHash, services } from "./services-data";
 
 const AUTOPLAY_MS = 7000;
 
@@ -42,6 +42,25 @@ export function ServicesSection() {
     document.addEventListener("visibilitychange", onVis);
     return () => document.removeEventListener("visibilitychange", onVis);
   }, []);
+
+  useEffect(() => {
+    let scrollTimer: number | undefined;
+    const selectFromHash = () => {
+      const nextIndex = serviceIndexFromHash(window.location.hash);
+      if (nextIndex < 0) return;
+      goPos(nextIndex);
+      if (scrollTimer !== undefined) window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => {
+        document.getElementById("servicios")?.scrollIntoView({ block: "start" });
+      }, 0);
+    };
+    selectFromHash();
+    window.addEventListener("hashchange", selectFromHash);
+    return () => {
+      if (scrollTimer !== undefined) window.clearTimeout(scrollTimer);
+      window.removeEventListener("hashchange", selectFromHash);
+    };
+  }, [goPos]);
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "ArrowRight") next();

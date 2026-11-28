@@ -2,6 +2,12 @@ import revistas from "@/assets/servicio-revistas.jpg.asset.json";
 import edicion from "@/assets/servicio-edicion.jpg.asset.json";
 import metricas from "@/assets/servicio-metricas.jpg.asset.json";
 
+export function serviceIndexFromHash(hash: string) {
+  const match = /^#servicio-(\d{2})$/.exec(hash);
+  if (!match) return -1;
+  return services.findIndex((service) => service.number === match[1]);
+}
+
 export type Service = {
   number: string;
   tag: string;
