@@ -33,3 +33,4 @@ use the editor.
 - Page sections live in `src/components/<section>/` with their content in a separate `*-data.ts` file, so copy can change without touching layout.
 - The Services carousel autoplay advances from the gold progress bar's `animationend`, so pausing the animation (hover/focus/hidden tab) pauses autoplay with no separate timer.
 - The news carousel uses Embla with one-card scroll snaps and separate three-card group indicators; this preserves seamless looping and touch navigation across screen sizes.
+- The imported contact section opens a client-side mailto draft rather than claiming server delivery, because the supplied static form has no submission service.

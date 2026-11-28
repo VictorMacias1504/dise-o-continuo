@@ -18,3 +18,4 @@
 - [x] Noticias: incorporar la publicación compartida de Instagram
 - [x] Noticias: dejar nueve tarjetas con espacios de imagen vacíos y Lorem Ipsum por el momento
 - [x] Noticias: cambiar el fondo a carbón EDUCOSTA con brillo dorado
+- [x] Incorporar únicamente Contáctanos del archivo adjunto con separador dorado

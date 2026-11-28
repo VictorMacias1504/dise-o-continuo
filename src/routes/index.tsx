@@ -5,6 +5,7 @@ import { BooksSection } from "@/components/libros/BooksSection";
 import { SectionDivider } from "@/components/shared/SectionDivider";
 import { ServicesSection } from "@/components/servicios/ServicesSection";
 import { NewsSection } from "@/components/noticias/NewsSection";
+import { ContactSection } from "@/components/contacto/ContactSection";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -37,6 +38,8 @@ function Index() {
       <JournalsSection />
       <SectionDivider />
       <NewsSection />
+      <SectionDivider />
+      <ContactSection />
     </main>
   );
 }
