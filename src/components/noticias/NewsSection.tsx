@@ -26,12 +26,12 @@ export function NewsSection() {
   };
 
   return (
-    <section id="noticias" aria-labelledby="noticias-title" className="bg-background py-10 md:py-12">
+    <section id="noticias" aria-labelledby="noticias-title" className="bg-edu-night py-10 md:py-12">
       <div className="mx-auto max-w-5xl px-5 md:px-8">
         <p className="flex items-center gap-3 text-xs font-semibold uppercase text-edu-gold">
           <span aria-hidden className="h-px w-8 shrink-0 bg-edu-gold" />Noticias y publicaciones
         </p>
-        <h2 id="noticias-title" className="mt-3 font-display text-2xl font-extrabold leading-tight text-foreground md:text-3xl">
+        <h2 id="noticias-title" className="mt-3 font-display text-2xl font-extrabold leading-tight text-edu-white md:text-3xl">
           Últimas noticias y Publicaciones
         </h2>
         <div className="news-shell relative mt-6">
@@ -43,18 +43,17 @@ export function NewsSection() {
               {newsItems.map((item, index) => (
                 <article key={item.id} data-news-index={index} aria-roledescription="diapositiva" aria-label={`${index + 1} de 9: ${item.title}`} className="news-slide min-w-0 shrink-0">
                   <div className="news-card flex h-full flex-col overflow-hidden rounded-lg bg-card">
-                    <a href={item.href} target="_blank" rel="noopener noreferrer" aria-label={item.title} className="news-image relative block shrink-0 bg-muted" draggable={false}>
-                      <img src={item.image} alt={item.imageAlt} draggable={false} loading="lazy" className="h-full w-full object-contain" />
+                    <div className="news-image relative block shrink-0 bg-edu-dark/80">
                       <span className={cn("absolute left-3 top-3 rounded-sm px-2 py-1 text-[10px] font-bold uppercase", item.kind === "research" ? "bg-edu-dark text-edu-white" : item.kind === "journal" ? "bg-primary text-primary-foreground" : "bg-edu-gold text-edu-dark")}>{item.category}</span>
-                    </a>
+                    </div>
                     <div className="flex flex-1 flex-col p-4">
                       <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[10px] text-muted-foreground">
                         <span>{item.date}</span><span aria-hidden className="h-1 w-1 rounded-full bg-edu-gold" /><span>{item.source}</span>
                       </div>
                       <h3 className="mt-2 line-clamp-3 text-base font-extrabold leading-snug text-card-foreground">{item.title}</h3>
                       <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-muted-foreground">{item.description}</p>
-                      <Button asChild variant="link" className="mt-auto h-auto justify-start self-start px-0 pb-0 pt-4 text-xs font-bold">
-                        <a href={item.href} target="_blank" rel="noopener noreferrer">Leer más <ArrowUpRight className="size-3" /></a>
+                      <Button disabled variant="link" className="mt-auto h-auto justify-start self-start px-0 pb-0 pt-4 text-xs font-bold">
+                        Leer más <ArrowUpRight className="size-3" />
                       </Button>
                     </div>
                   </div>
@@ -69,7 +68,7 @@ export function NewsSection() {
         <div className="mt-4 flex justify-center gap-1" aria-label="Grupos de noticias">
           {Array.from({ length: Math.ceil(newsItems.length / NEWS_GROUP_SIZE) }, (_, group) => (
             <Button key={group} variant="ghost" size="icon" aria-label={`Mostrar noticias ${newsGroupStart(group) + 1} a ${newsGroupStart(group) + 3}`} aria-current={Math.floor(selected / NEWS_GROUP_SIZE) === group ? "true" : undefined} onClick={() => api?.scrollTo(newsGroupStart(group))} className="h-7 w-10 hover:bg-transparent">
-              <span aria-hidden className={cn("h-1 rounded-full transition-all motion-reduce:transition-none", Math.floor(selected / NEWS_GROUP_SIZE) === group ? "w-8 bg-edu-gold" : "w-5 bg-edu-gray/60")} />
+              <span aria-hidden className={cn("h-1 rounded-full transition-all motion-reduce:transition-none", Math.floor(selected / NEWS_GROUP_SIZE) === group ? "w-8 bg-edu-gold" : "w-5 bg-edu-silver/60")} />
             </Button>
           ))}
         </div>

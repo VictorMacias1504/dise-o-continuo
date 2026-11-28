@@ -16,4 +16,5 @@
 - [ ] Enlaces de cada revista (bloqueado: el usuario los enviará)
 - [x] Noticias y publicaciones: sección compacta, separador dorado y carrusel circular de nueve tarjetas
 - [x] Noticias: incorporar la publicación compartida de Instagram
-- [ ] Noticias: completar otras ocho tarjetas (bloqueado: textos, imágenes y enlaces del usuario)
+- [x] Noticias: dejar nueve tarjetas con espacios de imagen vacíos y Lorem Ipsum por el momento
+- [x] Noticias: cambiar el fondo a carbón EDUCOSTA con brillo dorado
