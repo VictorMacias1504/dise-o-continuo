@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { contactData, contactEmailDraft } from "./contact-data";
 
-const fieldClass = "h-12 min-w-0 rounded-lg border-transparent bg-muted px-4 shadow-none focus-visible:bg-background focus-visible:ring-primary";
+const fieldClass = "h-12 min-w-0 rounded-lg border-transparent bg-background px-4 text-foreground shadow-none focus-visible:ring-edu-gold";
 
 export function ContactSection() {
   const [service, setService] = useState("");
@@ -21,12 +21,12 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contacto" aria-labelledby="contacto-title" className="bg-background py-10 md:py-12">
+    <section id="contacto" aria-labelledby="contacto-title" className="bg-edu-redband py-10 text-primary-foreground md:py-12">
       <div className="mx-auto max-w-5xl px-5 md:px-8">
         <header className="mb-7">
-          <p className="flex items-center gap-3 text-xs font-semibold uppercase text-primary"><span aria-hidden className="h-px w-8 shrink-0 bg-edu-gold" />{contactData.kicker}</p>
-          <h2 id="contacto-title" className="mt-3 text-2xl font-extrabold leading-tight text-foreground md:text-3xl">{contactData.title}</h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{contactData.subtitle}</p>
+          <p className="flex items-center gap-3 text-xs font-semibold uppercase text-primary-foreground"><span aria-hidden className="h-px w-8 shrink-0 bg-edu-gold" />{contactData.kicker}</p>
+          <h2 id="contacto-title" className="mt-3 text-2xl font-extrabold leading-tight text-primary-foreground md:text-3xl">{contactData.title}</h2>
+          <p className="mt-2 text-sm leading-relaxed text-primary-foreground/90">{contactData.subtitle}</p>
         </header>
         <form onSubmit={submit} className="mb-9 flex flex-col gap-5">
           <div className="grid min-w-0 gap-5 sm:grid-cols-2 sm:gap-x-7">
@@ -38,26 +38,23 @@ export function ContactSection() {
               <SelectContent>{contactData.services.map((option) => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent>
             </Select>
           </div>
-          <Textarea className="min-h-36 rounded-lg border-transparent bg-muted px-4 py-3 shadow-none focus-visible:bg-background focus-visible:ring-primary" name="mensaje" aria-label="Mensaje" placeholder="Escribe tu mensaje aquí..." required />
-          <label className="flex items-start gap-3 text-xs leading-relaxed text-foreground sm:text-sm">
-            <input type="checkbox" required name="consentimiento" className="mt-1 size-4 shrink-0 accent-primary" />
+          <Textarea className="min-h-36 rounded-lg border-transparent bg-background px-4 py-3 text-foreground shadow-none focus-visible:ring-edu-gold" name="mensaje" aria-label="Mensaje" placeholder="Escribe tu mensaje aquí..." required />
+          <label className="flex items-start gap-3 text-xs leading-relaxed text-primary-foreground sm:text-sm">
+            <input type="checkbox" required name="consentimiento" className="mt-1 size-4 shrink-0 accent-edu-gold" />
             <span>Autorizo el tratamiento de mis datos según la política de datos personales (Ley 1581 de 2012).</span>
           </label>
-          <Button type="submit" variant="edu" size="ctaCompact" className="self-start"><Send />Enviar mensaje</Button>
-          {notice && <p role="status" className="text-sm text-muted-foreground">{notice}</p>}
+          <Button type="submit" variant="eduInvert" size="ctaCompact" className="self-start"><Send />Enviar mensaje</Button>
+          {notice && <p role="status" className="text-sm text-primary-foreground">{notice}</p>}
         </form>
-        <div className="mb-8 grid gap-5 sm:grid-cols-2">
-          <article className="rounded-lg bg-primary p-6 text-primary-foreground">
+        <div className="grid gap-5 sm:grid-cols-2">
+          <article className="rounded-lg bg-edu-dark p-6 text-edu-white">
             <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3"><Phone className="size-7 shrink-0" /><h3 className="min-w-0 text-lg font-bold"><a href={contactData.phoneHref} className="break-words hover:underline">{contactData.phone}</a></h3></div>
             <p className="mt-3 text-sm leading-relaxed">{contactData.phoneDescription}</p>
           </article>
-          <article className="rounded-lg bg-muted p-6 text-foreground">
+          <article className="rounded-lg bg-background p-6 text-foreground">
             <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3"><Mail className="size-7 shrink-0 text-primary" /><h3 className="min-w-0 text-lg font-bold"><a href={`mailto:${contactData.email}`} className="break-words hover:text-primary hover:underline">{contactData.email}</a></h3></div>
             <p className="mt-3 text-sm leading-relaxed">{contactData.emailDescription}</p>
           </article>
-        </div>
-        <div className="h-64 overflow-hidden rounded-lg bg-muted md:h-80">
-          <iframe title="Ubicación Editorial Universitaria de la Costa - Barranquilla" src={contactData.mapUrl} className="block h-full w-full border-0" allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
         </div>
       </div>
     </section>
