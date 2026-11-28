@@ -20,3 +20,5 @@
 - [x] Noticias: cambiar el fondo a carbón EDUCOSTA con brillo dorado
 - [x] Incorporar únicamente Contáctanos del archivo adjunto con separador dorado
 - [x] Contáctanos: correo educosta@cuc.edu.co, sin mapa y fondo rojo con colores legibles
+- [x] Footer: importar diseño con logo más grande, sin horarios, Instagram y mapa
+- [ ] Footer: enlazar LinkedIn (bloqueado: falta el enlace del perfil)

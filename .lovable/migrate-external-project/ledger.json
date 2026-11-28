@@ -1,6 +1,8 @@
 {
-  "scope": "Only the contact section from Nueva_carpeta.zip; navigation, footer and nested archive excluded by user request",
+  "scope": "Contact section and subsequently requested footer from Nueva_carpeta archives; navigation and nested archive excluded",
   "capabilities": [
+    { "capability": "Footer layout, logo and map", "source": "footer.html, footer.css and logo_educosta_4.png", "outcome": "Footer imported with enlarged logo and no hours; map, logo and mobile layout verified", "status": "verified", "next_action": "None" },
+    { "capability": "Footer social links", "source": "User request", "outcome": "Instagram opens supplied profile, verified; LinkedIn displayed disabled pending destination; other networks removed", "status": "pending", "next_action": "User supplies LinkedIn profile URL" },
     { "capability": "Contact content and layout", "source": "contact-us.html and contact-us.css", "outcome": "Inline section with existing gold divider; checked desktop and mobile without overflow", "status": "verified", "next_action": "None" },
     { "capability": "Form delivery", "source": "Static form action=#; no delivery service", "outcome": "Validated form initiates a mailto draft and reports that nothing has been sent; draft values tested", "status": "verified", "next_action": "User sends the draft in their email application; external email application and delivery not verified" },
     { "capability": "Phone, email and map", "source": "contact-us.html", "outcome": "Phone preserved; email changed to educosta@cuc.edu.co and map removed at user request; verified", "status": "verified", "next_action": "None" },

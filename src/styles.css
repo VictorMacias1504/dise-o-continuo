@@ -302,6 +302,9 @@
 .news-track { margin-left: -18px; align-items: stretch; }
 .news-slide { flex-basis: 100%; padding-left: 18px; }
 .news-card { box-shadow: var(--shadow-news); }
+.footer-map iframe { filter: invert(90%) hue-rotate(180deg) contrast(0.9); transition: filter 0.3s; }
+.footer-map:hover iframe { filter: none; }
+@media (prefers-reduced-motion: reduce) { .footer-map iframe { transition: none; } }
 .news-image { height: 175px; }
 .news-prev, .news-next { top: calc(50% - 22px); }
 .news-prev { left: 0; }

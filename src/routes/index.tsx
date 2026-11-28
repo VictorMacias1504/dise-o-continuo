@@ -6,6 +6,7 @@ import { SectionDivider } from "@/components/shared/SectionDivider";
 import { ServicesSection } from "@/components/servicios/ServicesSection";
 import { NewsSection } from "@/components/noticias/NewsSection";
 import { ContactSection } from "@/components/contacto/ContactSection";
+import { FooterSection } from "@/components/footer/FooterSection";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -30,6 +31,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
+    <>
     <main className="min-h-screen bg-background">
       <ServicesSection />
       <SectionDivider />
@@ -41,5 +43,8 @@ function Index() {
       <SectionDivider />
       <ContactSection />
     </main>
+    <SectionDivider />
+    <FooterSection />
+    </>
   );
 }
